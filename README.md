@@ -39,6 +39,11 @@ La interfaz del módulo ha sido diseñada con amor, priorizando colores oscuros,
 ## ⚠️ Advertencia y Descargo de Responsabilidad
 El **Modo DRACO** y el perfil **MAX** sobrepasan los límites de fábrica del dispositivo. El creador (**CYBERxEV0**) no se hace responsable de daños por calor a la batería o la placa base si estas opciones se usan durante periodos prolongados de tiempo sin refrigeración externa (Cooler).
 
+## 🏆 Agradecimientos y Créditos Especiales
+Este proyecto es posible gracias a la enorme inspiración, partes de código e ingeniería inversa tomada del trabajo impecable de otros creadores de la comunidad. Un enorme agradecimiento a:
+*   **[Nova Ultra (AIMI) por OdetteGD](https://github.com/OdetteGD/Nova-Ultra---AxManager-Modules.git)**: Por sentar las bases de la interfaz gráfica y los cimientos de la optimización del framework Aimi.
+*   **[Stellar Tweaks por kanaodnd](https://github.com/kanaodnd/Stellar-Tweaks.git)**: Por su increíble arquitectura de persistencia, detección de entorno y manipulación térmica inteligente.
+
 ---
 <div align="center">
   <i>ASTRA-GT30 v1.2.1 — El poder del Dimensity 8350 liberado.</i>
