@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>ASTRA-GT30 | CYBERxEV0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ PARTICLES BACKGROUND ══════════════════════════════════════════ -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ══ CONTENIDO PRINCIPAL ════════════════════════════════════════════ -->
+<div class="app-container">
+
+    <!-- ── HERO HEADER ─────────────────────────────────────────────── -->
+    <header class="hero-card" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <div class="hero-top">
+                <div class="hero-brand">
+                    <span class="brand-icon">◈</span>
+                    <div>
+                        <h1 class="brand-name">ASTRA<span class="brand-accent">-GT30</span></h1>
+                        <p class="brand-sub">by <span class="author-tag">CYBERxEV0</span></p>
+                    </div>
+                </div>
+                <div class="version-badge">
+                    <span class="badge-dot"></span>
+                    v1.2.1
+                </div>
+            </div>
+
+            <div class="device-info" id="device-info">
+                <span class="info-icon">⬡</span>
+                <span id="device-name">Sincronizando...</span>
+            </div>
+
+            <!-- HUD en vivo -->
+            <div class="hud-grid" id="hud-grid">
+                <div class="hud-cell" id="hud-bat">
+                    <span class="hud-label">BATERÍA</span>
+                    <span class="hud-value" id="val-bat">--</span>
+                    <span class="hud-unit">%</span>
+                </div>
+                <div class="hud-cell" id="hud-temp">
+                    <span class="hud-label">TEMP</span>
+                    <span class="hud-value" id="val-temp">--</span>
+                    <span class="hud-unit">°C</span>
+                </div>
+                <div class="hud-cell" id="hud-ram">
+                    <span class="hud-label">RAM LIBRE</span>
+                    <span class="hud-value" id="val-ram">--</span>
+                    <span class="hud-unit">GB</span>
+                </div>
+                <div class="hud-cell" id="hud-load">
+                    <span class="hud-label">CPU LOAD</span>
+                    <span class="hud-value" id="val-load">--</span>
+                    <span class="hud-unit">avg</span>
+                </div>
+            </div>
+
+            <!-- CPU Cluster frequencies -->
+            <div class="cpu-clusters" id="cpu-clusters">
+                <div class="cluster">
+                    <span class="cluster-label">LITTLE</span>
+                    <div class="cluster-bar-wrap">
+                        <div class="cluster-bar" id="bar-p0"></div>
+                    </div>
+                    <span class="cluster-freq" id="freq-p0">-- MHz</span>
+                </div>
+                <div class="cluster">
+                    <span class="cluster-label">MID</span>
+                    <div class="cluster-bar-wrap">
+                        <div class="cluster-bar mid" id="bar-p1"></div>
+                    </div>
+                    <span class="cluster-freq" id="freq-p1">-- MHz</span>
+                </div>
+                <div class="cluster">
+                    <span class="cluster-label">PRIME</span>
+                    <div class="cluster-bar-wrap">
+                        <div class="cluster-bar prime" id="bar-p2"></div>
+                    </div>
+                    <span class="cluster-freq" id="freq-p2">-- MHz</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── PERFILES DE RENDIMIENTO ─────────────────────────────────── -->
+    <section class="card" id="section-perfiles">
+        <h2 class="card-title">
+            <span class="title-icon">⚡</span>
+            PERFILES DE RENDIMIENTO
+        </h2>
+        <div class="profiles-grid">
+            <button class="profile-btn eco" id="p-eco" onclick="setProfile('eco')">
+                <span class="profile-icon">🌿</span>
+                <span class="profile-name">ECO</span>
+                <span class="profile-desc">Batería prioritaria</span>
+            </button>
+            <button class="profile-btn balance" id="p-balance" onclick="setProfile('balance')">
+                <span class="profile-icon">⚖️</span>
+                <span class="profile-name">BALANCE</span>
+                <span class="profile-desc">Uso diario</span>
+            </button>
+            <button class="profile-btn gaming" id="p-gaming" onclick="setProfile('gaming')">
+                <span class="profile-icon">🎮</span>
+                <span class="profile-name">GAMING</span>
+                <span class="profile-desc">Rendimiento+batería</span>
+            </button>
+            <button class="profile-btn max" id="p-max" onclick="setProfile('max')">
+                <span class="profile-icon">🔥</span>
+                <span class="profile-name">MAX</span>
+                <span class="profile-desc">Overclock 100%</span>
+            </button>
+            <button class="profile-btn draco" id="p-draco" onclick="setProfile('draco')">
+                <span class="profile-icon">🐲</span>
+                <span class="profile-name">DRACO MODE</span>
+                <span class="profile-desc">Rendimiento Extremo (Requiere Cooler)</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ── GAMING MODE ─────────────────────────────────────────────── -->
+    <section class="card" id="section-gaming">
+        <h2 class="card-title">
+            <span class="title-icon">🎮</span>
+            GAMING MODE
+        </h2>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green" id="dot-gaming"></span>
+                    Game Performance Mode
+                </span>
+                <span class="tweak-desc">Activa el modo rendimiento de Android para todas las apps de juegos</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_game_mode"
+                    onchange="runTweak('tw_game_mode',
+                        'cmd game mode 2',
+                        'cmd game mode 0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot cyan" id="dot-touch"></span>
+                    Touch Sampling 2160Hz
+                </span>
+                <span class="tweak-desc">Activa el ultra-high touch sampling del GT 30 Pro para gaming</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_touch_boost"
+                    onchange="runTweak('tw_touch_boost',
+                        'setprop persist.vendor.touch.gaming.mode 1',
+                        'setprop persist.vendor.touch.gaming.mode 0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot cyan"></span>
+                    FPS Limiter (Hardware)
+                </span>
+                <span class="tweak-desc">Forza dinámicamente la tasa de refresco a nivel de hardware (XOS/SurfaceFlinger)</span>
+            </div>
+            <div class="fps-grid" style="display: flex; gap: 8px; flex-wrap: wrap; width: 100%;">
+                <button class="fps-btn" id="fps-30" onclick="setFps(30)">30</button>
+                <button class="fps-btn" id="fps-45" onclick="setFps(45)">45</button>
+                <button class="fps-btn" id="fps-60" onclick="setFps(60)">60</button>
+                <button class="fps-btn" id="fps-90" onclick="setFps(90)">90</button>
+                <button class="fps-btn active" id="fps-120" onclick="setFps(120)">120</button>
+            </div>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot cyan"></span>
+                    MTK Perf Service
+                </span>
+                <span class="tweak-desc">Activa el servicio de rendimiento nativo de MediaTek</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_mtk_perf"
+                    onchange="runTweak('tw_mtk_perf',
+                        'setprop persist.vendor.mtk_perf_on 1',
+                        'setprop persist.vendor.mtk_perf_on 0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+    </section>
+
+    <!-- ── RAM Y MEMORIA ────────────────────────────────────────────── -->
+    <section class="card" id="section-ram">
+        <h2 class="card-title">
+            <span class="title-icon">🧠</span>
+            RAM & MEMORIA
+            <span class="card-badge">12GB LPDDR5X</span>
+        </h2>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    Low Swappiness
+                </span>
+                <span class="tweak-desc">Reduce el uso de SWAP — prioriza la RAM física (40 vs. 100 default)</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_swappiness"
+                    onchange="runTweak('tw_swappiness',
+                        'sysctl -w vm.swappiness=40',
+                        'sysctl -w vm.swappiness=100')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    Agressive Cache Keep
+                </span>
+                <span class="tweak-desc">Mantiene más apps en RAM — relanzado más rápido (ideal para 12GB)</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_cache_keep"
+                    onchange="runTweak('tw_cache_keep',
+                        'sysctl -w vm.vfs_cache_pressure=50',
+                        'sysctl -w vm.vfs_cache_pressure=100')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot orange"></span>
+                    Compaction Proactiva
+                </span>
+                <span class="tweak-desc">Reduce fragmentación de RAM en sesiones largas de gaming</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_compaction"
+                    onchange="runTweak('tw_compaction',
+                        'sysctl -w vm.compaction_proactiveness=20',
+                        'sysctl -w vm.compaction_proactiveness=0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+    </section>
+
+    <!-- ── RED ──────────────────────────────────────────────────────── -->
+    <section class="card" id="section-red">
+        <h2 class="card-title">
+            <span class="title-icon">🌐</span>
+            RED & CONECTIVIDAD
+        </h2>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    TCP BBR
+                </span>
+                <span class="tweak-desc">Algoritmo de congestión BBR — menor latencia en gaming online</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_bbr"
+                    onchange="runTweak('tw_bbr',
+                        'sysctl -w net.ipv4.tcp_congestion_control=bbr',
+                        'sysctl -w net.ipv4.tcp_congestion_control=cubic')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    TCP Fast Open
+                </span>
+                <span class="tweak-desc">Reduce latencia en conexiones nuevas hasta un 30%</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_fastopen"
+                    onchange="runTweak('tw_fastopen',
+                        'sysctl -w net.ipv4.tcp_fastopen=3',
+                        'sysctl -w net.ipv4.tcp_fastopen=0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot cyan"></span>
+                    Buffers de Red Expandidos
+                </span>
+                <span class="tweak-desc">Buffers de 16MB — mejor throughput en streaming y descargas</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_netbuf"
+                    onchange="runTweak('tw_netbuf',
+                        'sysctl -w net.core.rmem_max=16777216; sysctl -w net.core.wmem_max=16777216',
+                        'sysctl -w net.core.rmem_max=1048576; sysctl -w net.core.wmem_max=1048576')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot orange"></span>
+                    Secure ICMP Drop
+                </span>
+                <span class="tweak-desc">Bloquea pings maliciosos, protege tu IP en juegos online (Anti-DDoS local)</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_icmp"
+                    onchange="runTweak('tw_icmp',
+                        'sysctl -w net.ipv4.icmp_echo_ignore_all=1',
+                        'sysctl -w net.ipv4.icmp_echo_ignore_all=0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+    </section>
+
+    <!-- ── DISPLAY & GRAFICOS ───────────────────────────────────────── -->
+    <section class="card" id="section-display">
+        <h2 class="card-title">
+            <span class="title-icon">🖥️</span>
+            DISPLAY & GRÁFICOS
+            <span class="card-badge">AMOLED 144Hz</span>
+        </h2>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    SF Transaction Tracing OFF
+                </span>
+                <span class="tweak-desc">Desactiva el tracing de SurfaceFlinger — reduce overhead gráfico</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_sf_trace"
+                    onchange="runTweak('tw_sf_trace',
+                        'setprop debug.sf.enable_transaction_tracing 0',
+                        'setprop debug.sf.enable_transaction_tracing 1')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    Skia Tracing OFF
+                </span>
+                <span class="tweak-desc">Desactiva el tracing del motor gráfico Skia — mejor rendimiento UI</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_skia"
+                    onchange="runTweak('tw_skia',
+                        'setprop debug.hwui.skia_atrace_enabled 0',
+                        'setprop debug.hwui.skia_atrace_enabled 1')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot orange"></span>
+                    Animaciones Ultra Rápidas
+                </span>
+                <span class="tweak-desc">Animaciones al 0.5x — transiciones más rápidas en la UI</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_anim"
+                    onchange="runTweak('tw_anim',
+                        'settings put global window_animation_scale 0.5; settings put global transition_animation_scale 0.5; settings put global animator_duration_scale 0.5',
+                        'settings put global window_animation_scale 1.0; settings put global transition_animation_scale 1.0; settings put global animator_duration_scale 1.0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot cyan"></span>
+                    Skia Vulkan Renderer
+                </span>
+                <span class="tweak-desc">Fuerza a Android a usar Vulkan para UI en vez de OpenGL (Aprovecha la Mali-G615)</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_vulkan"
+                    onchange="runTweak('tw_vulkan',
+                        'setprop debug.renderengine.backend skiavk',
+                        'setprop debug.renderengine.backend skiagl')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot cyan"></span>
+                    Hardware Acceleration
+                </span>
+                <span class="tweak-desc">Fuerza el renderizado 2D usando siempre la GPU (consume un poco más)</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_hwaccel"
+                    onchange="runTweak('tw_hwaccel',
+                        'setprop debug.hwui.use_gpu_pixel_format 1',
+                        'setprop debug.hwui.use_gpu_pixel_format 0')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+    </section>
+
+    <!-- ── SISTEMA & APP ────────────────────────────────────────────── -->
+    <section class="card" id="section-sistema">
+        <h2 class="card-title">
+            <span class="title-icon">⚙️</span>
+            SISTEMA & APLICACIONES
+        </h2>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    Dex2Oat Speed Profile
+                </span>
+                <span class="tweak-desc">Fuerza compilación de apps en modo 'speed' (abren muchísimo más rápido)</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_dex2oat"
+                    onchange="runTweak('tw_dex2oat',
+                        'setprop pm.dexopt.install speed; setprop pm.dexopt.bg-dexopt speed',
+                        'setprop pm.dexopt.install speed-profile; setprop pm.dexopt.bg-dexopt speed-profile')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot orange"></span>
+                    Background App Sleep
+                </span>
+                <span class="tweak-desc">Fuerza a las apps en segundo plano a entrar en modo reposo instantáneo</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_bgsleep"
+                    onchange="runTweak('tw_bgsleep',
+                        'settings put global cached_apps_freezer enabled',
+                        'settings put global cached_apps_freezer disabled')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+    </section>
+
+    <!-- ── BATERIA ───────────────────────────────────────────────────── -->
+    <section class="card" id="section-bateria">
+        <h2 class="card-title">
+            <span class="title-icon">🔋</span>
+            BATERÍA
+        </h2>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot green"></span>
+                    Doze Optimization
+                </span>
+                <span class="tweak-desc">Mejora el reposo profundo al apagar la pantalla</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_doze"
+                    onchange="runTweak('tw_doze',
+                        'dumpsys deviceidle force-idle',
+                        'dumpsys deviceidle unforce')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot cyan"></span>
+                    Bypass Charging
+                </span>
+                <span class="tweak-desc">Desactiva la carga. La energía pasa directo a la placa madre (reduce temperatura).</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_bypass_charge"
+                    onchange="runTweak('tw_bypass_charge',
+                        'echo 0 > /sys/class/power_supply/battery/charging_enabled || echo 1 > /sys/class/power_supply/battery/step_charging_enabled',
+                        'echo 1 > /sys/class/power_supply/battery/charging_enabled || echo 0 > /sys/class/power_supply/battery/step_charging_enabled')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+
+        <div class="tweak-row">
+            <div class="tweak-info">
+                <span class="tweak-title">
+                    <span class="status-dot orange"></span>
+                    Logs del Kernel OFF
+                </span>
+                <span class="tweak-desc">Silencia el kernel — menor consumo de CPU en background</span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="tw_printk"
+                    onchange="runTweak('tw_printk',
+                        'sysctl -w kernel.printk=\"0 0 0 0\"',
+                        'sysctl -w kernel.printk=\"4 4 1 7\"')">
+                <span class="toggle-track"></span>
+            </label>
+        </div>
+    </section>
+
+    <!-- ── ACCIONES RAPIDAS ─────────────────────────────────────────── -->
+    <section class="card" id="section-acciones">
+        <h2 class="card-title">
+            <span class="title-icon">🚀</span>
+            ACCIONES RÁPIDAS
+        </h2>
+        <div class="actions-grid">
+            <button class="action-btn" id="btn-ram" onclick="runAction('drop_caches')">
+                <span class="action-icon">🧹</span>
+                <span>Limpiar RAM</span>
+            </button>
+            <button class="action-btn" id="btn-trim" onclick="runAction('trim')">
+                <span class="action-icon">💾</span>
+                <span>Trim Storage</span>
+            </button>
+            <button class="action-btn" id="btn-sf" onclick="runAction('restart_sf')">
+                <span class="action-icon">🔄</span>
+                <span>Restart UI</span>
+            </button>
+            <button class="action-btn" id="btn-reapply" onclick="runAction('reapply')">
+                <span class="action-icon">⚡</span>
+                <span>Re-aplicar</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ── LOG TERMINAL ─────────────────────────────────────────────── -->
+    <section class="card" id="section-log">
+        <h2 class="card-title">
+            <span class="title-icon">📟</span>
+            TERMINAL LOG
+            <button class="clear-btn" onclick="clearLog()">CLEAR</button>
+        </h2>
+        <div class="terminal" id="terminal">
+            <span class="term-line">[ASTRA-GT30] Sistema listo...</span>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ───────────────────────────────────────────────────── -->
+    <footer class="app-footer">
+        <span>ASTRA-GT30 v1.2.1</span>
+        <span class="footer-sep">◈</span>
+        <span>CYBERxEV0</span>
+        <span class="footer-sep">◈</span>
+        <span>Infinix GT 30 Pro</span>
+    </footer>
+
+</div><!-- /app-container -->
+
+<script src="main.js" type="module"></script>
+</body>
+</html>

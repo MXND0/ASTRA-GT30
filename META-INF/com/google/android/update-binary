@@ -1,0 +1,25 @@
+#!/sbin/sh
+# ══════════════════════════════════════════════════════════════
+#  ASTRA-GT30 — update-binary
+#  Script de instalacion estandar para AxManager / Magisk
+#  Autor: CYBERxEV0
+# ══════════════════════════════════════════════════════════════
+
+SKIPUNZIP=1
+
+# Extraer todos los archivos del ZIP al directorio del modulo
+unzip -o "$ZIPFILE" -x 'META-INF/*' -d "$MODPATH" >&2
+
+# Dar permisos de ejecucion a todos los scripts
+set_perm_recursive "$MODPATH" root root 0755 0644
+for f in service.sh post-fs-data.sh action.sh customize.sh uninstall.sh verify.sh; do
+    [ -f "$MODPATH/$f" ] && chmod 0755 "$MODPATH/$f"
+done
+
+ui_print " "
+ui_print "  ╔══════════════════════════════╗"
+ui_print "  ║   ASTRA-GT30  v1.0.0        ║"
+ui_print "  ║   by CYBERxEV0              ║"
+ui_print "  ║   Infinix GT 30 Pro Ready   ║"
+ui_print "  ╚══════════════════════════════╝"
+ui_print " "

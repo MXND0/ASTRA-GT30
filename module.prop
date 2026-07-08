@@ -1,0 +1,9 @@
+id=ASTRA_GT30
+name=ASTRA-GT30
+version=v1.2.1
+versionCode=121
+author=CYBERxEV0
+description=Plugin de optimizacion gaming + diario para Infinix GT 30 Pro | Dimensity 8350 Ultimate
+minApi=34
+banner=/webroot/assets/portada.png
+axeronPlugin=14700
